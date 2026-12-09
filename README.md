@@ -1,11 +1,6 @@
 # Personal-Expense-Tracker
 A simple Python-based Personal Expense Tracker that allows users to add, view, update and delete the expenses.
 
-# Personal Expense Tracker
-
-## About the Project
-The Personal Expense Tracker is a simple console-based application developed using Python. It helps users manage and keep track of their daily expenses.
-
 ## Technologies Used
 - Python
 - VS Code
