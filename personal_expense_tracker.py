@@ -1,4 +1,7 @@
 
+import csv
+from datetime import datetime
+
 print(" PERSONAL EXPENSE TRACKER ")
 
 expenses = []
@@ -26,7 +29,6 @@ while True:
         amt = float(input("Enter the Amount : "))
         description = input("Enter Description : ")
 
-    # list to save the expenses
         expense = {
             "date": date,
             "category": category,
@@ -53,7 +55,6 @@ while True:
                 print("Category:", expense["category"])
                 print("Amount:", expense["amt"])
                 print("Description:", expense["description"])
-    
 
     # 3. Update Expense
     elif choice == "3":
@@ -64,7 +65,7 @@ while True:
             print("No Expense Found")
 
         else:
-            num = int(input("Enter Index no. (0(for first expense), 1(for second expense), 2 and so on...): "))
+            num = int(input("Enter Index no. (0, 1, 2...): "))
 
             if num >= 0 and num < len(expenses):
 
@@ -80,7 +81,7 @@ while True:
             else:
                 print("Invalid Index!")
 
-    
+    # 4. Delete Expense
     elif choice == "4":
 
         print("---- Delete Expense ----")
@@ -100,15 +101,79 @@ while True:
             else:
                 print("Invalid Index!")
 
+    # 5. Show Total Spending
+    elif choice == "5":
 
+        total = 0
 
-             
+        for expense in expenses:
+            total = total + expense['amt']
 
-    # 8. Exit
+        print("Sum of all expenses:", total)
+
+    # 6. Category-wise Analysis
+    elif choice == "6":
+
+        print("Category-wise total")
+
+        category_total = {}
+
+        for expense in expenses:
+
+            category = expense['category']
+            amt = expense['amt']
+
+            if category in category_total:
+                category_total[category] += amt
+            else:
+                category_total[category] = amt
+
+        print(category_total)
+
+    # 7. Monthly Summary
+    elif choice == "7":
+
+        print("Monthly Spending Summary")
+
+        monthly_total = {}
+
+        for expense in expenses:
+
+            date = datetime.strptime(
+                expense['date'], "%d-%m-%Y"
+            )
+
+            month = date.strftime("%B %Y")
+            amt = expense['amt']
+
+            if month in monthly_total:
+                monthly_total[month] += amt
+            else:
+                monthly_total[month] = amt
+
+        if monthly_total == {}:
+            print("No Expenses Found!")
+
+        else:
+            for month, total in monthly_total.items():
+                print(month, ":", total)
+
+    # 8. Exit and Create CSV File
     elif choice == "8":
 
-        print("Thank You for Using Personal Expense Tracker!")
+        with open("Personal Expense Tracker.csv", "w", newline="") as f:
+
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["date", "category", "amt", "description"]
+            )
+
+            writer.writeheader()
+            writer.writerows(expenses)
+
+        print("Personal Expense File Created Successfully!")
+
         break
 
     else:
-        print("Invalid Choice!")
+        print("Invalid Choice.")
